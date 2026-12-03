@@ -61,7 +61,7 @@ jobs:
       - name: Deploy to Azure Functions
         uses: Azure/functions-action@v1
         with:
-          app-name: 'diet-analysis-function-app'
+          app-name: 'diet-analysis-func-jass'
           slot-name: 'Production'
           package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_4AC4A21884A747B7AFA1AAE9C36E116F }}
