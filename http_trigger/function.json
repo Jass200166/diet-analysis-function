@@ -1,12 +1,13 @@
 {
-  "scriptFile": "../function_app.py",
-  "entryPoint": "http_trigger",
+  "scriptFile": "__init__.py",
+  "entryPoint": "main",
   "bindings": [
     {
+      "authLevel": "anonymous",
       "type": "httpTrigger",
       "direction": "in",
-      "authLevel": "anonymous",
-      "methods": [ "get", "post" ],
+      "name": "req",
+      "methods": ["get", "post"],
       "route": "http_trigger"
     },
     {
