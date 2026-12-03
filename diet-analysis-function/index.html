@@ -2,154 +2,160 @@
 <html>
 <head>
     <title>Diet Cloud Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
-    <h1>Diet Analysis Cloud Dashboard</h1>
+<script>
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+</script>
 
-    <div style="float:right; border:1px solid black; padding:10px;">
-        Welcome Jaspreet
-        <button>Logout</button>
-    </div>
+<h1>Diet Analysis Cloud Dashboard</h1>
 
-    <hr>
+<div style="float:right;border:1px solid black;padding:10px;">
+    Welcome <span id="username"></span>
+    <button onclick="logout()">Logout</button>
+</div>
 
-    <h2>User Login</h2>
+<hr>
 
-    <input type="email" placeholder="Email">
+<h2>Search Recipes</h2>
 
-    <br><br>
+<input type="text" id="keyword" placeholder="Search recipe">
 
-    <input type="password" placeholder="Password">
+<button onclick="loadData()">
+    Search
+</button>
 
-    <br><br>
+<br><br>
 
-    <button>Register</button>
-    <button>Login</button>
-    <button>Login with GitHub</button>
+<label>Select Diet:</label>
 
-    <hr>
+<select id="dietSelect">
+    <option value="">All</option>
+    <option value="keto">Keto</option>
+    <option value="vegan">Vegan</option>
+    <option value="paleo">Paleo</option>
+    <option value="mediterranean">Mediterranean</option>
+</select>
 
-    <h2>Search Recipes</h2>
+<button onclick="loadData()">
+    Load Data
+</button>
 
-    <input type="text" placeholder="Search recipe">
+<hr>
 
-    <button>Search</button>
+<div id="results"></div>
 
-    <hr>
+<script>
 
-    <label>Select Diet:</label>
+document.getElementById("username").innerText =
+    localStorage.getItem("username");
 
-    <select id="dietSelect">
-        <option value="keto">Keto</option>
-        <option value="vegan">Vegan</option>
-        <option value="paleo">Paleo</option>
-        <option value="mediterranean">Mediterranean</option>
-    </select>
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
 
-    <button onclick="loadData()">Load Data</button>
+async function loadData() {
 
-    <p id="meta"></p>
+    try {
 
-    <h2>Calories (Bar Chart)</h2>
-    <canvas id="caloriesChart"></canvas>
+        const diet =
+            document.getElementById("dietSelect").value;
 
-    <h2>Protein (Line Chart)</h2>
-    <canvas id="proteinChart"></canvas>
+        const keyword =
+            document.getElementById("keyword").value;
 
-    <h2>Macro Split (Pie Chart)</h2>
-    <canvas id="macroChart"></canvas>
+        const url =
+            "https://diet-analysis-func-jass-gdfchucvgpgwgng2.canadacentral-01.azurewebsites.net/api/http_trigger" +
+            "?diet=" + diet +
+            "&keyword=" + keyword +
+            "&page=1";
 
-    <hr>
+        const response =
+            await fetch(url);
 
-    <h2>Pagination</h2>
+        const data =
+            await response.json();
 
-    <button>Previous</button>
-    <button>1</button>
-    <button>2</button>
-    <button>Next</button>
+        let html = "";
 
-    <script>
-        async function loadData() {
+        html += "<h2>Summary</h2>";
 
-            const diet = document.getElementById("dietSelect").value;
-            const start = performance.now();
+        html +=
+            "<p>Average Protein: " +
+            data.summary.average_protein +
+            "</p>";
 
-            const response = await fetch(
-                "https://diet-analysis-func-jass-gdfchucvgpgwgng2.canadacentral-01.azurewebsites.net/api/http_trigger",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        diet: diet
-                    })
-                }
-            );
+        html +=
+            "<p>Average Carbs: " +
+            data.summary.average_carbs +
+            "</p>";
 
-            const data = await response.json();
+        html +=
+            "<p>Average Fat: " +
+            data.summary.average_fat +
+            "</p>";
 
-            const end = performance.now();
+        html += "<h2>Recipes</h2>";
 
-            document.getElementById("meta").innerText =
-                "Diet: " + diet +
-                " | Function time: " +
-                (end - start).toFixed(2) +
-                " ms";
+        data.recipes.forEach(recipe => {
 
-            const calories = data.charts.calories_list;
-            const protein = data.charts.protein_list;
+            html +=
+                "<div style='border:1px solid gray;padding:10px;margin:10px;'>";
 
-            const avgCarbs = data.summary.average_carbs;
-            const avgProtein = data.summary.average_protein;
-            const avgFat = data.summary.average_fat;
+            html +=
+                "<b>" +
+                recipe.Recipe_name +
+                "</b><br>";
 
-            new Chart(document.getElementById("caloriesChart"), {
-                type: "bar",
-                data: {
-                    labels: calories.map((_, i) => i + 1),
-                    datasets: [{
-                        label: "Calories",
-                        data: calories,
-                        backgroundColor: "rgba(255,99,132,0.5)"
-                    }]
-                }
-            });
+            html +=
+                "Cuisine: " +
+                recipe.Cuisine_type +
+                "<br>";
 
-            new Chart(document.getElementById("proteinChart"), {
-                type: "line",
-                data: {
-                    labels: protein.map((_, i) => i + 1),
-                    datasets: [{
-                        label: "Protein",
-                        data: protein,
-                        borderColor: "blue"
-                    }]
-                }
-            });
+            html +=
+                "Diet: " +
+                recipe.Diet_type +
+                "<br>";
 
-            new Chart(document.getElementById("macroChart"), {
-                type: "pie",
-                data: {
-                    labels: ["Carbs", "Protein", "Fat"],
-                    datasets: [{
-                        data: [
-                            avgCarbs,
-                            avgProtein,
-                            avgFat
-                        ],
-                        backgroundColor: [
-                            "rgba(54,162,235,0.5)",
-                            "rgba(75,192,192,0.5)",
-                            "rgba(255,206,86,0.5)"
-                        ]
-                    }]
-                }
-            });
-        }
-    </script>
+            html +=
+                "Protein: " +
+                recipe.Protein +
+                "<br>";
+
+            html +=
+                "Carbs: " +
+                recipe.Carbs +
+                "<br>";
+
+            html +=
+                "Fat: " +
+                recipe.Fat +
+                "<br>";
+
+            html += "</div>";
+
+        });
+
+        document.getElementById("results").innerHTML =
+            html;
+
+    }
+    catch(error) {
+
+        alert(
+            "ERROR: " + error.message
+        );
+
+        console.error(error);
+    }
+}
+
+</script>
 
 </body>
 </html>
