@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h2>Create Account</h2>
+
+<input type="text" id="name" placeholder="Name">
+<br><br>
+
+<input type="email" id="email" placeholder="Email">
+<br><br>
+
+<input type="password" id="password" placeholder="Password">
+<br><br>
+
+<button onclick="register()">
+    Register
+</button>
+
+<script>
+
+async function hashPassword(password) {
+
+    const data =
+        new TextEncoder().encode(password);
+
+    const hashBuffer =
+        await crypto.subtle.digest(
+            "SHA-256",
+            data
+        );
+
+    return Array.from(
+        new Uint8Array(hashBuffer)
+    )
+    .map(
+        b => b.toString(16)
+              .padStart(2, "0")
+    )
+    .join("");
+}
+
+async function register() {
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const hashedPassword =
+        await hashPassword(password);
+
+    localStorage.setItem(
+        "registeredName",
+        name
+    );
+
+    localStorage.setItem(
+        "registeredEmail",
+        email
+    );
+
+    localStorage.setItem(
+        "registeredPassword",
+        hashedPassword
+    );
+
+    alert("Registration successful");
+
+    window.location.href =
+        "login.html";
+}
+
+</script>
+
+</body>
+</html>

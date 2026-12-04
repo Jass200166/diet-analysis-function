@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input type="email" id="email" placeholder="Email">
+<br><br>
+
+<input type="password" id="password" placeholder="Password">
+<br><br>
+
+<button onclick="login()">
+    Login
+</button>
+
+<button onclick="githubLogin()">
+    Login with GitHub
+</button>
+
+<br><br>
+
+<a href="register.html">
+    Create Account
+</a>
+
+<script>
+
+async function hashPassword(password) {
+
+    const data =
+        new TextEncoder().encode(password);
+
+    const hashBuffer =
+        await crypto.subtle.digest(
+            "SHA-256",
+            data
+        );
+
+    return Array.from(
+        new Uint8Array(hashBuffer)
+    )
+    .map(
+        b => b.toString(16)
+              .padStart(2, "0")
+    )
+    .join("");
+}
+
+async function login() {
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const hashedPassword =
+        await hashPassword(password);
+
+    const registeredEmail =
+        localStorage.getItem("registeredEmail");
+
+    const registeredPassword =
+        localStorage.getItem("registeredPassword");
+
+    if (
+        email === registeredEmail &&
+        hashedPassword === registeredPassword
+    ) {
+
+        localStorage.setItem(
+            "loggedIn",
+            "true"
+        );
+
+        window.location.href =
+            "index.html";
+
+    } else {
+
+        alert("Invalid login");
+
+    }
+}
+
+function githubLogin() {
+
+    const clientId =
+        "PASTE_YOUR_CLIENT_ID_HERE";
+
+    window.location.href =
+        `https://github.com/login/oauth/authorize?client_id=${clientId}`;
+}
+
+</script>
+
+</body>
+</html>
