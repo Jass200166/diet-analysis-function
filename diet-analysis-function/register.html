@@ -70,9 +70,12 @@ function register() {
         email
     );
 
-    localStorage.setItem(
-        "registeredPassword",
-        password
+    const hashedPassword =
+    btoa(password);
+
+   localStorage.setItem(
+    "registeredPassword",
+    hashedPassword
     );
 
     alert(

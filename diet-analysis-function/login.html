@@ -41,6 +41,9 @@ function login() {
     const password =
         document.getElementById("password").value;
 
+    const hashedPassword =
+    btoa(password);
+
     const registeredEmail =
         localStorage.getItem("registeredEmail");
 
@@ -52,7 +55,7 @@ function login() {
 
     if (
         email === registeredEmail &&
-        password === registeredPassword
+        hashedPassword === registeredPassword
     ) {
 
         localStorage.setItem(
