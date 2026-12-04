@@ -35,7 +35,7 @@ jobs:
 
       - name: Zip artifact for deployment
         run: |
-          zip release.zip http_trigger host.json requirements.txt -r
+          zip release.zip http_trigger blob_trigger host.json requirements.txt -r
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
