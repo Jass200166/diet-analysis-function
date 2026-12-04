@@ -1,104 +1,91 @@
-# Diet Analysis Project — CPSY‑300
+Diet Analysis Project — CPSY-300
+This project was developed for CPSY-300 at SAIT.
 
-This is my Diet Analysis project for CPSY‑300 at SAIT.  
-It includes an Azure Functions backend and a simple dashboard made with HTML + JavaScript.  
-Everything runs locally on my computer.
+The application analyzes diet data using Azure Functions and displays results through a web-based dashboard. The system includes user registration, login, password hashing, search functionality, pagination, and data visualization using charts.
 
----
+Student Information
+Name: Jaspreet Kaur
 
-## Project Structure
+Course: CPSY-300
 
-diet-analysis-project/
-│
-├── diet-analysis-function/   ← backend (Azure Functions)
-├── dashboard/                ← frontend (HTML pages)
-└── README.md                 ← this file
+Institution: SAIT
 
----
+Project: Diet Analysis Dashboard with Azure Functions
 
-## How to Run the Backend (Azure Functions)
+Technologies Used
+Microsoft Azure Functions
+Python
+HTML
+JavaScript
+Chart.js
+GitHub
+Local Storage
+SHA-256 Password Hashing
 
-1. Open PowerShell
-2. Go to the backend folder:
+Project Features
+User Registration
+User registration form
+Password hashing using SHA-256
+User data stored in Local Storage
+User Login
+User authentication
+Session management using Local Storage
+Protected dashboard access
+Dashboard
+Diet selection
+Azure Function integration
+Cloud-based data retrieval
+Function execution time display
+Search Functionality
+Keyword-based recipe search
+Displays matching search results
+Pagination
+Previous and Next navigation buttons
+Page number display
+Data Visualization
+The dashboard provides three visualizations:
 
-   cd diet-analysis-function
+Bar Chart (Calories Analysis)
+Line Chart (Protein Analysis)
+Pie Chart (Macronutrient Distribution)
 
-3. Activate the virtual environment:
+Azure Function Endpoint
+Azure Function URL:
 
-   .\.venv\Scripts\Activate.ps1
+https://diet-analysis-func-jass-gdfchucvgpgwgng2.canadacentral-01.azurewebsites.net/api/http_trigger
 
-4. Start Azure Functions:
+Example:
 
-   func start
+https://diet-analysis-func-jass-gdfchucvgpgwgng2.canadacentral-01.azurewebsites.net/api/http_trigger?diet=vegan
 
-If it works, you will see:
-
-http://localhost:7071/api/{*route}
-
----
-
-## API Endpoints
-
-### Login API
-POST → /api/login  
-Body:
-
-{
-  "email": "test@sait.ca",
-  "password": "password123"
-}
-
-Expected result:
-
-{"success": true}
-
-### Recipes API
-GET → /api/recipes?page=1
-
-This returns recipe data from the CSV file.
-
----
-
-## How to Open the Dashboard
-
-The dashboard is just HTML files, so you open them normally.
-
-### Option 1 — Double‑click
+Running the Dashboard
 Open:
 
-- login.html
-- index.html
+register.html
+login.html
+index.html
+using:
 
-### Option 2 — VS Code Live Server
-Right‑click login.html → Open with Live Server
+VS Code Live Server
+or
 
----
+Local browser
 
-## Dashboard Features
+GitHub Repository
+Source code for the project is maintained on GitHub and includes:
 
-### Login Page
-- Sends login request to /api/login
-- Saves user email
-- Redirects to dashboard
+Registration page
+Login page
+Dashboard page
+Azure Function code
+Documentation
 
-### Dashboard Page
-- Loads recipes from /api/recipes
-- Supports diet filter
-- Search
-- Pagination
-- Logout
+Project Outcomes
+This project demonstrates:
 
-If not logged in, it redirects back to login.
-
----
-
-
-
----
-
-## Student Info
-
-Name: Jaspreet Kaur  
-Course: CPSY‑300  
-School: SAIT  
-Project: Diet Analysis (Azure Functions + Dashboard)
+Cloud Computing with Microsoft Azure
+Azure Functions Deployment
+Web Application Development
+Password Hashing and Security
+Search and Pagination
+Interactive Data Visualization
